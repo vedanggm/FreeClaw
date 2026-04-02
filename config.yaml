@@ -1,0 +1,23 @@
+model_list:
+  # QUALITY MODE (Default Setup - Heavily Optimized)
+  - model_name: claude-3-5-sonnet-20241022
+    litellm_params:
+      model: nvidia_nim/meta/llama-3.3-70b-instruct
+      api_key: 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
+      stream: true  
+      temperature: 0.0 # Force deterministic output (stops creative rambling, sharpens code logic)
+      max_tokens: 4096 # Cap runaway outputs 
+
+  # FAST MODE (Low Latency CLI Operations)
+  - model_name: claude-3-haiku-20240307
+    litellm_params:
+      model: nvidia_nim/meta/llama-3.1-8b-instruct
+      api_key: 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
+      stream: true
+      temperature: 0.0
+
+litellm_settings:
+  set_verbose: false
+  telemetry: false
+  drop_params: true     
+  stream_timeout: 0.1   
